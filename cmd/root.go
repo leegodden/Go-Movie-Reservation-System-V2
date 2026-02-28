@@ -4,16 +4,17 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/go-kit/kit/log"
+	"github.com/go-kit/log"
 	"github.com/mitchellh/go-homedir"
 	"github.com/spf13/cobra"
 	"github.com/spf13/viper"
 )
 
 var (
-	// GitTag stores the tag of the current branch; falls back to branch name when no tag is present.
+	// stores the tag of the current branch; falls back to branch 
+	// name when no tag is present.
 	GitTag string
-	// GitCommit stores the most recent commit hash.
+	// Stores the most recent commit hash.
 	GitCommit string
 
 	rootCmd = &cobra.Command{
@@ -25,7 +26,9 @@ var (
 	Logger  log.Logger
 )
 
-// Execute is the entry point called from main.go.
+// Execute runs the CLI application by executing the root command.
+// It parses flags and arguments, runs the command logic, and exits with an 
+// error if something goes wrong.
 func Execute() {
 	if err := rootCmd.Execute(); err != nil {
 		fmt.Println(err)
